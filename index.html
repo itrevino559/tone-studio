@@ -3,8 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Brainwave Tone Studio</title>
-<meta name="description" content="A tone and binaural-beat generator with rhythm notation, piano notes, a breathing pacer and cited sources. Made by Ivan.">
+<title>Brainwave Tone Studio · Free binaural beat and tone maker</title>
+<meta name="description" content="Make your own binaural beats, isochronic and monaural tones in your browser. Explore the delta, theta, alpha, beta and gamma bands, layer harmonies, follow a breathing pacer and read the research behind each claim.">
+<link rel="canonical" href="https://itrevino559.github.io/tone-studio/">
+<meta name="theme-color" content="#16202b">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Brainwave Tone Studio">
+<meta property="og:title" content="Brainwave Tone Studio · Make your own binaural beats">
+<meta property="og:description" content="A free browser tool to explore, understand and make binaural, isochronic and monaural tones, with cited sources.">
+<meta property="og:url" content="https://itrevino559.github.io/tone-studio/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Brainwave Tone Studio · Make your own binaural beats">
+<meta name="twitter:description" content="A free browser tool to explore, understand and make binaural, isochronic and monaural tones, with cited sources.">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Brainwave Tone Studio","url":"https://itrevino559.github.io/tone-studio/","applicationCategory":"MultimediaApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Make your own binaural beats, isochronic and monaural tones in your browser, with the research behind each brainwave band.","author":{"@type":"Person","name":"Ivan"},"sameAs":["https://www.youtube.com/@tj.tonestudio"]}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Noto+Music&display=swap">
 <style>
@@ -273,6 +286,15 @@ sup a { text-decoration: none; font-family: var(--mono); font-size: .75em; paddi
 
 /* credit footer (published version) */
 .credit { border-top: 1px solid var(--line); padding-top: 16px; display: flex; flex-wrap: wrap; gap: 6px 16px; justify-content: space-between; font-size: .86rem; color: var(--muted) }
+.credit nav { display: flex; flex-wrap: wrap; gap: 6px 16px }
+.yt-link { display: inline-flex; align-items: center; gap: 6px; font-size: .86rem; color: var(--ink); text-decoration: none; border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px }
+.yt-link:hover { border-color: var(--right) }
+.yt-link svg { width: 16px; height: 16px; flex: none }
+
+/* ad slot: stays hidden unless an ad actually loads, so the tool never shifts or breaks offline */
+.ad-slot { border: 1px dashed var(--line); border-radius: 14px; padding: 10px 12px 12px; display: grid; gap: 6px; min-width: 0; overflow: hidden }
+.ad-slot .label { font-size: .66rem }
+.ad-slot ins { display: block; min-height: 90px }
 </style>
 </head>
 <body>
@@ -293,6 +315,9 @@ sup a { text-decoration: none; font-family: var(--mono); font-size: .75em; paddi
       <span class="hint">Tap any section title to fold it away.</span>
       <button class="ghost" id="foldAll" type="button">Collapse all</button>
       <button class="ghost" id="unfoldAll" type="button">Expand all</button>
+    </div>
+    <div class="pacer-row" style="margin-top:8px">
+      <a class="yt-link" href="https://www.youtube.com/@tj.tonestudio" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#e3342f" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8z"/><path fill="#fff" d="M9.75 15.5V8.5L15.8 12z"/></svg>Full-length tones on TJ Tone Studio (YouTube)</a>
     </div>
   </header>
 
@@ -514,6 +539,12 @@ sup a { text-decoration: none; font-family: var(--mono); font-size: .75em; paddi
     </div>
   </section>
 
+  <aside class="ad-slot" id="adSlot" aria-label="Advertisement" hidden>
+    <span class="label">Advertisement</span>
+    <!-- AdSense: put your ad unit's slot ID in data-ad-slot and your publisher ID in ADS_CLIENT below -->
+    <ins class="adsbygoogle" data-ad-slot="" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  </aside>
+
   <div class="divider" role="separator" aria-label="End of the tools; background and sources follow">
     <span class="label">Background &amp; sources</span>
     <p>Everything above is the tool. Everything below explains where the bands, numbers and claims come from, with links to the research.</p>
@@ -610,6 +641,10 @@ sup a { text-decoration: none; font-family: var(--mono); font-size: .75em; paddi
   </section>
   <footer class="credit">
     <span>Made by Ivan · © 2026</span>
+    <nav aria-label="More from Tone Studio">
+      <a href="https://www.youtube.com/@tj.tonestudio" target="_blank" rel="noopener">TJ Tone Studio on YouTube</a>
+      <a href="privacy.html">Privacy</a>
+    </nav>
   </footer>
 </div>
 
@@ -1709,6 +1744,41 @@ let uiStart = 'simple'; try { uiStart = localStorage.getItem('tone-studio-ui') |
 setUi(uiStart);
 readColors(); renderLayers(); render(); buildPacer();
 requestAnimationFrame(draw);
+</script>
+
+<script>
+/* ---------- ads ----------
+   Google AdSense, non-personalized ads only. Kept apart from the tool's script, inside try/catch,
+   and loaded only once the page is idle and online, so an ad (or an ad blocker, or no signal)
+   can never stop or glitch the audio. Until ADS_CLIENT and the slot ID are filled in, nothing loads. */
+(() => {
+  const ADS_CLIENT = '';   // your publisher ID, like ca-pub-1234567890123456
+  const slot = document.getElementById('adSlot');
+  const ins = slot && slot.querySelector('ins.adsbygoogle');
+  if (!ADS_CLIENT || !ins || !ins.dataset.adSlot) return;
+  let started = false;
+  function load() {
+    if (started || !navigator.onLine) return;
+    started = true;
+    try {
+      window.adsbygoogle = window.adsbygoogle || [];
+      window.adsbygoogle.requestNonPersonalizedAds = 1;   // non-personalized ads for every visitor
+      ins.dataset.adClient = ADS_CLIENT;
+      const s = document.createElement('script');
+      s.async = true; s.crossOrigin = 'anonymous';
+      s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + encodeURIComponent(ADS_CLIENT);
+      s.onload = () => { try { slot.hidden = false; window.adsbygoogle.push({}); } catch (e) { slot.hidden = true; } };
+      s.onerror = () => { slot.hidden = true; started = false; };
+      document.head.appendChild(s);
+    } catch (e) { slot.hidden = true; started = false; }
+  }
+  // hide the box again if Google has no ad to show
+  try { new MutationObserver(() => { if (ins.dataset.adStatus === 'unfilled') slot.hidden = true; })
+    .observe(ins, { attributes: true, attributeFilter: ['data-ad-status'] }); } catch (e) {}
+  const later = () => ('requestIdleCallback' in window) ? requestIdleCallback(load, { timeout: 4000 }) : setTimeout(load, 2000);
+  if (document.readyState === 'complete') later(); else window.addEventListener('load', later);
+  window.addEventListener('online', load);
+})();
 </script>
 </body>
 </html>
